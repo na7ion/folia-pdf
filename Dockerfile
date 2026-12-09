@@ -27,7 +27,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         tesseract-ocr-ell tesseract-ocr-heb tesseract-ocr-vie tesseract-ocr-tha tesseract-ocr-ind \
         tesseract-ocr-ron tesseract-ocr-hun \
         libreoffice-core libreoffice-writer libreoffice-calc libreoffice-impress \
-        fonts-dejavu fonts-liberation fonts-noto-core fonts-noto-cjk \
+        libatomic1 fonts-dejavu fonts-liberation fonts-noto-core fonts-noto-cjk \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
