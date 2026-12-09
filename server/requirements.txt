@@ -1,0 +1,16 @@
+fastapi==0.165.2
+mammoth==1.13.1
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+openpyxl==3.1.5
+pdf2docx==0.5.13
+pikepdf==10.18.4
+pillow==13.0.0
+playwright==1.65.3
+pydantic==2.14.4
+pymupdf==2.2
+pymupdf-fonts==1.0.5
+pymupdf4llm==2.2
+python-docx==1.2.0
+python-pptx==1.0.2
+uvicorn==0.55.0

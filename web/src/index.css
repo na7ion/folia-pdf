@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/public-sans";
+@import "@fontsource/caveat/600.css";
+@import "@fontsource/dancing-script/600.css";
+
+@theme static {
+  --font-sans: "Public Sans Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Public Sans Variable", system-ui, sans-serif;
+
+  --color-ink: #18202c;
+  --color-ink-2: #3a4555;
+  --color-ink-3: #66717f;
+  --color-desk: #edefea;
+  --color-desk-2: #e2e5de;
+  --color-paper: #ffffff;
+  --color-rule: #d6dad2;
+  --color-rule-2: #c3c8be;
+  --color-mark: #ffd84a;
+  --color-mark-soft: #fff4c2;
+  --color-danger: #b42318;
+  --color-ok: #1d7a46;
+
+  /* category marks */
+  --color-cat-edit: #2f5bd3;
+  --color-cat-organize: #b7791f;
+  --color-cat-split: #0f7f74;
+  --color-cat-compress: #3f7d2a;
+  --color-cat-convert: #6b46c1;
+  --color-cat-security: #b83236;
+  --color-cat-pages: #4a5a70;
+  --color-cat-ocr: #c05621;
+  --color-cat-advanced: #9c2f72;
+
+  --shadow-sheet: 0 1px 0 rgba(24, 32, 44, 0.06), 0 6px 18px -6px rgba(24, 32, 44, 0.22);
+  --shadow-lift: 0 2px 0 rgba(24, 32, 44, 0.05), 0 14px 30px -10px rgba(24, 32, 44, 0.3);
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-desk);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--color-mark);
+    border-radius: 4px;
+  }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  input[type="range"] { accent-color: var(--color-ink); }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--color-ink); }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    border-radius: 8px; font-weight: 600; font-size: 14px; line-height: 1;
+    padding: 0.7rem 1rem; transition: background-color 120ms, border-color 120ms, color 120ms;
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--color-ink); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: #000; }
+  .btn-primary:disabled { background: var(--color-rule-2); color: #fff; }
+  .btn-secondary { background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-rule-2); }
+  .btn-secondary:hover:not(:disabled) { border-color: var(--color-ink-3); }
+  .btn-ghost { color: var(--color-ink-2); }
+  .btn-ghost:hover:not(:disabled) { background: var(--color-desk-2); color: var(--color-ink); }
+  .btn-lg { padding: 0.95rem 1.4rem; font-size: 15px; border-radius: 10px; }
+  .btn-sm { padding: 0.45rem 0.65rem; font-size: 13px; border-radius: 6px; }
+
+  .field-label { display: block; font-size: 13px; font-weight: 600; color: var(--color-ink-2); margin-bottom: 0.35rem; }
+  .field-help { font-size: 12.5px; color: var(--color-ink-3); margin-top: 0.3rem; }
+  .input {
+    width: 100%; border: 1px solid var(--color-rule-2); background: var(--color-paper); border-radius: 7px;
+    padding: 0.5rem 0.65rem; font-size: 14px; color: var(--color-ink);
+  }
+  .input:focus { outline: none; border-color: var(--color-ink); box-shadow: 0 0 0 3px var(--color-mark); }
+  .sheet { background: var(--color-paper); box-shadow: var(--shadow-sheet); }
+  .panel { background: var(--color-paper); border: 1px solid var(--color-rule); border-radius: 12px; }
+  .seg { display: inline-flex; border: 1px solid var(--color-rule-2); border-radius: 8px; overflow: hidden; background: var(--color-paper); }
+  .seg button { padding: 0.45rem 0.7rem; font-size: 13px; font-weight: 600; color: var(--color-ink-2); border-right: 1px solid var(--color-rule); }
+  .seg button:last-child { border-right: 0; }
+  .seg button[aria-pressed="true"] { background: var(--color-ink); color: #fff; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* pdf.js text layer (editor text selection) */
+.textLayer { position: absolute; inset: 0; overflow: hidden; line-height: 1; opacity: 1; }
+.textLayer span { position: absolute; white-space: pre; color: transparent; transform-origin: 0 0; }
+
+@keyframes folia-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.progress-indeterminate { animation: folia-indeterminate 1.3s ease-in-out infinite; }

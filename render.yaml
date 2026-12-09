@@ -1,0 +1,18 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: folia-pdf
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/capabilities
+    autoDeploy: true
+    envVars:
+      - key: FOLIA_WORKERS
+        value: "1"
+      - key: FOLIA_MAX_UPLOAD_MB
+        value: "50"
+      - key: FOLIA_MAX_SESSION_MB
+        value: "300"
+      - key: FOLIA_RETENTION_MINUTES
+        value: "30"

@@ -1,0 +1,7 @@
+.venv/
+var/
+web/node_modules/
+web/dist/
+web/public/pdfjs/
+__pycache__/
+*.pyc
