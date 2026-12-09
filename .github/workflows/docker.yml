@@ -1,0 +1,36 @@
+name: Docker image
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-and-smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t folia .
+      - name: Start container
+        run: docker run -d --name folia -p 8600:8600 folia
+      - name: Wait for the server and check capabilities
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8600/api/capabilities -o caps.json; then break; fi
+            sleep 2
+          done
+          cat caps.json
+          python3 - <<'PY'
+          import json
+          c = json.load(open("caps.json"))
+          assert c["ocr"] and len(c["ocr_languages"]) >= 29, "OCR missing"
+          assert c["office"], "LibreOffice missing"
+          assert c["html"], "Chromium missing"
+          PY
+      - name: Front end is served
+        run: curl -fsS http://127.0.0.1:8600/ | grep -qi "<div id=\"root\""
+      - name: Container logs
+        if: always()
+        run: docker logs folia
