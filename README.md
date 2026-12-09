@@ -91,6 +91,8 @@ Extra OCR languages: put `*.traineddata` files (e.g. from `tesseract-ocr/tessdat
 
 ## Hosting on Render (from GitHub)
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/na7ion/folia-pdf)
+
 The repository includes a `Dockerfile` (front end build + Python, Tesseract with 29 languages,
 LibreOffice and headless Chromium) and a `render.yaml` Blueprint.
 
