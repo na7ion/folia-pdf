@@ -215,6 +215,9 @@ export default function Layout() {
               <button className="underline underline-offset-2 hover:text-ink" onClick={() => setDrawer(true)}>Delete my files</button>
             </div>
           </div>
+          <div className="border-t border-rule">
+            <p className="mx-auto max-w-[1240px] px-5 py-4 text-center text-xs text-ink-3">developed by zymon, alvin 8*80</p>
+          </div>
         </footer>
       )}
       {drawer && <FilesDrawer onClose={() => setDrawer(false)} />}
